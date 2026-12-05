@@ -25,8 +25,7 @@ function doPost(e){
         }
         else if (command == 'confirmCalendar')
         {
-            var channel = data.channel;
-            result = confirmCalendar(username, channel);
+            result = confirmCalendar(username);
         }
         
         // Return a success response back to the Python bot
