@@ -10,7 +10,7 @@ An App Script solution to automate the confirmation and creation of the staff ca
 
 ## IMPORTANT
 
-To use the Discord bot the nickname of the users in the server must match the name used in the google sheets. Otherwise the scripts will not function as intented because the scripts look for the discord nickname in the sheet to confirm the user.
+To use the Discord bot the nickname of the users in the server must match the name used in the google sheets. Otherwise the scripts will not function as intented because the scripts look for the discord nickname in the sheet to confirm the user. To change your nickname on a server click on your profile in the list of users on the right sidebar. Then click on your display name (it should be the name in bold text and bigger font than your general username). This should open a larger menu for your profile. Click on your display name again and then change it to the name that will be on the schedules.
 
 ## Initial Set Up
 
