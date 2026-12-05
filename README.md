@@ -21,7 +21,9 @@ Before using the scripts there are a few things that must be set up.
    - A Trainee Schedule Sheet (must have Trainee in the name)- contains weekly shcedule for trainees
    - A Staff Calender Sheet - contains monthtly calendar for staff
    - A Color Sheet - contains colors used for instructors when confirming the calendar
-2. The instructor and Trainee schedule sheet must have the following layout
+2. The instructor and Trainee schedule sheet must have the following layout (merged cells and cells lengths do not matter. You can also extend the amount of cells, but they must have a background color as the way the scripts finds how big the table is, is by looking for when the background color is white.)
+
+![layout of the schdule](./schedule-layout.png)
 
 3. A Google Cloud Developer Account with a billing account set up (https://cloud.google.com/developers)
 4. A Discord account/server to use the bot in

@@ -132,7 +132,6 @@ async def confirmCalendar(ctx):
     params = {
         "command": "confirmCalendar",
         "username": str(member.display_name),
-        "channel": str(ctx.channel)
     }
 
     try:

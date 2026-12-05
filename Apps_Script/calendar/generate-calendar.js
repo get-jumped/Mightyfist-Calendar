@@ -38,13 +38,19 @@ function createCalendar() {
     // console.log(traineeSchedule);
 
     const date = new Date();
-    const year = date.getFullYear();
-    const month = date.getMonth();
+    var year = date.getFullYear();
+    var month = date.getMonth();
+
+    if(month == 11)
+    {
+        month = 0;
+        year++;
+    }
 
     let calendar = buildCalendar(year, month);
     // console.log(calendar);
 
-    fillCalendar(calendar, schedule, traineeSchedule);
+    fillCalendar(calendar, schedule, traineeSchedule, year, month);
 }
 
 /**
@@ -154,29 +160,60 @@ function buildCalendar(year, month) {
  * @param {2D array} calendar represents the current month
  * @param {2D array} schedule represents the schedule of instructors
  */
-function fillCalendar(calendar, schedule, traineeSchedule) {
-    const calendarSheet = SpreadsheetApp.openById(scriptProps.getProperty('calendarSheet'))
-        .getSheetByName(scriptProps.getProperty('calendarName'));
-    const BUFFER = 20;
-    const TRANIEES = [Array(5).fill('TRAINEES')];
-    //Only need plus 1 because schedules include headers for the days which covers the two headers in the loop
-    //Then only 1 is needed to push you past the last row
-    const daySize = 1 + schedule.length + traineeSchedule.length;
+function fillCalendar(calendar, schedule, traineeSchedule, year, month) {
+    const calendarSS = SpreadsheetApp.openById(scriptProps.getProperty('calendarSheet'));
+    const newName = `${monthNames[month]} ${year % 100}`;
 
-    for(let i = 1; i <= calendar.length; i++)
+    let verify = calendarSS.getSheetByName(newName);
+
+    if(!verify)
     {
-        let startIndex = i + (daySize * (i - 1));
+        const newSheet = calendarSS.insertSheet(newName);
+    }
+
+    scriptProps.setProperties({
+        'calendarName': newName
+    });
+
+    const calendarSheet = calendarSS.getSheetByName(newName);
+    calendarSheet.clearFormats();
+
+    const BUFFER = 8;
+    
+    const DAYS = [['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']];
+    const MASTER_MORRIS = [Array(5).fill('Master Morris 3:45-8:30')];
+    const JMORRIS = [Array(5).fill('J Morris 3:45-8:30')];
+    const TRANIEES = [Array(5).fill('TRAINEES')];
+    
+    fillHeaders(calendarSheet, DAYS, 'light_gray_10', 'black', 1, 1);
+
+    //The reason we have -1 from the schedule lengths is because both include a header for the days that is not
+    //included in the calendar
+    //the constant 5 in the front is the number of headers added + 1 to push you past the last row
+    const daySize = 5 + (schedule.length - 1) + (traineeSchedule.length - 1);
+
+    for(let i = 2; i <= calendar.length + 1; i++)
+    {
+        let startIndex = i + (daySize * (i - 2));
         
-        fillHeaders(calendarSheet, [calendar[i - 1]], 'black', 'white', startIndex, 1);
+        fillHeaders(calendarSheet, [calendar[i - 2]], 'black', 'white', startIndex, 1);
 
         let index = 1;
+        fillHeaders(calendarSheet, MASTER_MORRIS, 'light_blue_2', 'black', startIndex + index, 2);
+        index++;
+
+        fillHeaders(calendarSheet, JMORRIS, 'light_blue_2', 'black', startIndex + index, 2);
+        index++;
+
         fillWeekdaySchedule(calendarSheet, schedule, startIndex + index);
         index += schedule.length;
 
-        fillHeaders(calendarSheet, TRANIEES, 'light_blue_2', 'black', startIndex + index, 2);
+        fillHeaders(calendarSheet, TRANIEES, 'light_blue_14', 'black', startIndex + index, 2);
         index++;
 
         fillWeekdaySchedule(calendarSheet, traineeSchedule, startIndex + index);
+
+        changeBlanks(calendarSheet, startIndex, 1);
     }
 
     calendarSheet.getDataRange().setHorizontalAlignment('center').setVerticalAlignment('middle');
@@ -206,7 +243,7 @@ function fillCalendar(calendar, schedule, traineeSchedule) {
  */
 function fillHeaders(sheet, header, background_color, text_color, row, col)
 {
-    range = sheet.getRange(row, col, header.length, header[0].length);
+    const range = sheet.getRange(row, col, header.length, header[0].length);
     range.setValues(header);
     range.setBackground(colorNameToHex(background_color));
     range.setFontColor(colorNameToHex(text_color));
@@ -214,8 +251,21 @@ function fillHeaders(sheet, header, background_color, text_color, row, col)
 
 function fillWeekdaySchedule(sheet, schedule, start)
 {
-    range = sheet.getRange(start, 2, schedule.length, schedule[0].length);
+    const range = sheet.getRange(start, 2, schedule.length, schedule[0].length);
     range.setValues(schedule);
+}
+
+function changeBlanks(sheet, row, col)
+{
+    for(let col = 1; col <= 7; col++)
+    {
+        const cell = sheet.getRange(row, col);
+
+        if(cell.getValue() == '')
+        {
+            cell.setBackground(colorNameToHex('dark_gray_2'));
+        }
+    }
 }
 
 /**
@@ -226,7 +276,7 @@ function fillWeekdaySchedule(sheet, schedule, start)
  */
 function getTableDimensions(id, name)
 {
-  console.log(id, " ", name)
+  //console.log(id, " ", name)
     const sheet = SpreadsheetApp.openById(id).getSheetByName(name);
     const dataRange = sheet.getDataRange()
     const find = dataRange.createTextFinder('Mon')
@@ -449,11 +499,14 @@ function colorNameToHex(colorName) {
     'light_blue_1': '#6d9eeb',
     'dark_blue_1': '#3c78d8',
     'dark_blue_2': '#1155cc',
-    'dark_blue_3': '#1c4587'
+    'dark_blue_3': '#1c4587',
+
+    'light_blue_14': '#95dcf7',
+    'light_gray_10': '#C5C4C5'
   };
 
-  // Return the hex code if found, otherwise return a default fallback (e.g., black)
-  return colorMap[name] || '#000000'; 
+  // Return the hex code if found, otherwise return a default fallback (e.g., white)
+  return colorMap[name] || '#ffffff'; 
 }
 
 // console.log(buildCalendar(2026, 8));
