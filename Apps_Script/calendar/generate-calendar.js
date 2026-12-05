@@ -267,14 +267,14 @@ function getTableDimensions(id, name)
     return [row, col, rowLength, colLength];
 }
 
-function updateSheetNames(chanel, name) {
-    if(chanel == "Instructor")
+function updateSheetNames(channel, name) {
+    if(channel == "Instructor")
     {
         scriptProps.setProperties({
           'instructorSchedule': name
         });
     }
-    else if (chanel == "Trainee")
+    else if (channel == "Trainee")
     {
         scriptProps.setProperties({
           'traineeSchedule': name

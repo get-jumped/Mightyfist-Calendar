@@ -6,30 +6,30 @@ import os
 import aiohttp
 from google.cloud import secretmanager
 
-# def get_discord_secret():
-#     client = secretmanager.SecretManagerServiceClient()
-#     name = "projects/mightyfist-calendar/secrets/DISCORD_TOKEN/versions/latest"
-#     response = client.access_secret_version(request={"name": name})
-#     return response.payload.data.decode("UTF-8")
+def get_discord_secret():
+    client = secretmanager.SecretManagerServiceClient()
+    name = "projects/mightyfist-calendar/secrets/DISCORD_TOKEN/versions/latest"
+    response = client.access_secret_version(request={"name": name})
+    return response.payload.data.decode("UTF-8")
 
 
-# def get_apps_secret():
-#     client = secretmanager.SecretManagerServiceClient()
-#     name = "projects/mightyfist-calendar/secrets/APPS_SCRIPT_ENDPOINT/versions/latest"
-#     response = client.access_secret_version(request={"name": name})
-#     return response.payload.data.decode("UTF-8")
+def get_apps_secret():
+    client = secretmanager.SecretManagerServiceClient()
+    name = "projects/mightyfist-calendar/secrets/APPS_SCRIPT_ENDPOINT/versions/latest"
+    response = client.access_secret_version(request={"name": name})
+    return response.payload.data.decode("UTF-8")
 
-# token = get_discord_secret()
+token = get_discord_secret()
 
-# url = get_apps_secret()
+url = get_apps_secret()
 
 
 # USE FOR TESTING NOT ON THE CLOUD
-load_dotenv()
+# load_dotenv()
 
-token = os.getenv('DISCORD_TOKEN')
+# token = os.getenv('DISCORD_TOKEN')
 
-url = os.getenv("APPS_SCRIPT_ENDPOINT")
+# url = os.getenv("APPS_SCRIPT_ENDPOINT")
 
 # handler = logging.FileHandler(filename='discord.log', encoding='utf-8', mode='w')
 intents = discord.Intents.default()

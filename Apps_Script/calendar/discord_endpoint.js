@@ -2,7 +2,12 @@ function doPost(e){
     try {
         // Parse the incoming JSON data from the Python bot
         var data = JSON.parse(e.postData.contents);
-
+  
+        // // Reject requests that don't include your secret token
+        // if (data.secret !== "YOUR_SECRET_PASSWORD") {
+        //     return ContentService.createTextOutput("Unauthorized");
+        // }
+    
         // Example: Log the data or write it to a Google Sheet
         var command = data.command;
         var username = data.username;
@@ -92,12 +97,12 @@ function confirmSchedule(username, channel)
 {
     var id = null;
     var name = null;
-    if(channel == "instructor")
+    if(channel == "instructor-shifts")
     {
         id = scriptProps.getProperty('instructorSheet');
         name = scriptProps.getProperty('instructorSchedule');
     }
-    else if(channel == "trainee")
+    else if(channel == "trainee-shifts")
     {
         id = scriptProps.getProperty('traineeSheet');
         name = scriptProps.getProperty('traineeSchedule');
@@ -133,24 +138,23 @@ function confirmSchedule(username, channel)
 /**
  * NEEDS WORK
  * @param {String} username 
- * @param {String} channel 
  */
-function confirmCalendar(username, channel)
+function confirmCalendar(username)
 {
     var id = scriptProps.getProperty('calendarSheet');
     var name = scriptProps.getProperty('calendarName');
     var color = null;
 
-    if(channel == 'instructor')
-    {
-        const colorSheet = SpreadsheetApp.openById(scriptProps.getProperty('colorSheet'))
-            .getSheetByName(scriptProps.getProperty('colorName'));
-        const colorFinder = colorSheet.getDataRange().createTextFinder(username)
-            .matchEntireCell(false)
-            .matchCase(false);
-        
-        const colorCells = colorFinder.findAll();
+    const colorSheet = SpreadsheetApp.openById(scriptProps.getProperty('colorSheet'))
+        .getSheetByName(scriptProps.getProperty('colorName'));
+    const colorFinder = colorSheet.getDataRange().createTextFinder(username)
+        .matchEntireCell(false)
+        .matchCase(false);
+    
+    const colorCells = colorFinder.findAll();
 
+    if(colorCells)
+    {
         colorCells.forEach(cell => {
             var colorCell = colorSheet.getRange(cell.getA1Notation());
 

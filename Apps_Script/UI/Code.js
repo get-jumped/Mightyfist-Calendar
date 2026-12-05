@@ -1,4 +1,23 @@
-function onOpen()
+function installTriggersForSheets() {
+  // Replace these with the IDs from your Google Sheet URLs
+  const sheetIds = [
+    'ID GOES HERE',
+    'ID GOES HERE'
+  ];
+
+  // Clear existing triggers to avoid duplicate menus
+  ScriptApp.getProjectTriggers().forEach(trigger => ScriptApp.deleteTrigger(trigger));
+
+  // Create an installable onOpen trigger for each sheet
+  sheetIds.forEach(id => {
+    ScriptApp.newTrigger('buildButton')
+      .forSpreadsheet(id)
+      .onOpen()
+      .create();
+  });
+}
+
+function buildButton(e)
 {
     const ui = SpreadsheetApp.getUi();
     ui.createMenu('Calendar')
