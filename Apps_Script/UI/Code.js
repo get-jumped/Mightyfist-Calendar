@@ -1,8 +1,8 @@
 function installTriggersForSheets() {
   // Replace these with the IDs from your Google Sheet URLs
   const sheetIds = [
-    'ID GOES HERE',
-    'ID GOES HERE'
+    scriptProps.getProperty('instructorSheet'),
+    scriptProps.getProperty('traineeSheet')
   ];
 
   // Clear existing triggers to avoid duplicate menus
