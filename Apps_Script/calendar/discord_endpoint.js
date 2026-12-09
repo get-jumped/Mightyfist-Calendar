@@ -21,7 +21,15 @@ function doPost(e){
         else if (command == 'confirmSchedule')
         {
             var channel = data.channel;
-            result = confirmSchedule(username, channel);
+            if(channel == "instructor-shifts" || channel == "trainee-shifts")
+            {
+                result = confirmSchedule(username, channel);
+            }
+            else
+            {
+                return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "Cannot use command in general" }))
+                                .setMimeType(ContentService.MimeType.JSON);
+            }
         }
         else if (command == 'confirmCalendar')
         {
@@ -134,6 +142,11 @@ function confirmSchedule(username, channel)
     return `Successfully confirmed schedule for ${username}.`;
 }
 
+function test()
+{
+  console.log(confirmCalendar('Aashvi Gireesh'));
+}
+
 /**
  * NEEDS WORK
  * @param {String} username 
@@ -152,7 +165,7 @@ function confirmCalendar(username)
     
     const colorCells = colorFinder.findAll();
 
-    if(colorCells)
+    if(colorCells.length != 0)
     {
         colorCells.forEach(cell => {
             var colorCell = colorSheet.getRange(cell.getA1Notation());

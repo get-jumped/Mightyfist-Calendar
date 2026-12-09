@@ -48,6 +48,15 @@ async def on_member_join(member):
     await member.send(f"Welcome to the server {member.name}")
 
 
+# @bot.command()
+# async def botperms(ctx: commands.Context):
+#     # Use ctx.guild.me.guild_permissions for server-wide permissions
+#     perms = ctx.channel.permissions_for(ctx.guild.me)
+#     enabled_perms = [perm for perm, value in perms if value]
+    
+#     await ctx.send(f"Enabled permissions: {', '.join(enabled_perms)}")
+
+
 @bot.command()
 async def unavailable(ctx, *, msg: str = None):
     if msg is None:

@@ -190,11 +190,11 @@ function fillCalendar(calendar, schedule, traineeSchedule, year, month) {
     //The reason we have -1 from the schedule lengths is because both include a header for the days that is not
     //included in the calendar
     //the constant 5 in the front is the number of headers added + 1 to push you past the last row
-    const daySize = 5 + (schedule.length - 1) + (traineeSchedule.length - 1);
+    const daySize = 4 + (schedule.length) + (traineeSchedule.length);
 
     for(let i = 2; i <= calendar.length + 1; i++)
     {
-        let startIndex = i + (daySize * (i - 2));
+        let startIndex = 2 + (daySize * (i - 2));
         
         fillHeaders(calendarSheet, [calendar[i - 2]], 'black', 'white', startIndex, 1);
 
