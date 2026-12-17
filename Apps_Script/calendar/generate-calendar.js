@@ -443,6 +443,59 @@ function checkTime(data)
 }
 
 /**
+ * Removes leading ** from all text cells in the given range.
+ * @param {string} rangeA1 - A1 notation, e.g. "A1:D20"
+ * @param {string} [sheetName] - Optional sheet name (defaults to active sheet)
+ */
+function removeLeadingAsterisks(sheetName) {
+  let range;
+  var sheet;
+
+  if(sheetName == "Instructor")
+  {
+    const sheet = SpreadsheetApp.openById(scriptProps.getProperty('instructorSheet'))
+        .getSheetByName(scriptProps.getProperty('instructorSchedule'));
+    var instructorDimensions = getTableDimensions(scriptProps.getProperty('instructorSheet'), 
+        scriptProps.getProperty('instructorSchedule'));
+    range = sheet.getRange(instructorDimensions[0],
+      instructorDimensions[1],
+      instructorDimensions[2],
+      instructorDimensions[3]
+    );
+  }
+  else if(sheetName == "Trainee")
+  {
+    const sheet = SpreadsheetApp.openById(scriptProps.getProperty('traineeSheet')).
+        getSheetByName(scriptProps.getProperty('traineeSchedule'));
+    var traineeDimensions = getTableDimensions(scriptProps.getProperty('traineeSheet'), 
+        scriptProps.getProperty('traineeSchedule'));
+    range = sheet.getRange(traineeDimensions[0],
+        traineeDimensions[1],
+        traineeDimensions[2],
+        traineeDimensions[3]
+    );
+  }
+  else
+  {
+    throw new Error('Unexpected file name "' + name + '": expected it to contain "Instructor" or "Trainee".');
+  }
+  
+  //const range = sheet.getRange(table);
+  const values = range.getValues();
+
+  const cleaned = values.map(row =>
+    row.map(cell => {
+      if (typeof cell === 'string') {
+        return cell.replace(/^\s*\*\*/, '');
+      }
+      return cell; // leave numbers, dates, blanks untouched
+    })
+  );
+
+  range.setValues(cleaned);
+}
+
+/**
  * GENERATED WITH GEMINI
  * White is the default color
  * Converts a standard Google color name to its corresponding Hex code.

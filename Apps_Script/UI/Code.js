@@ -1,8 +1,8 @@
 function installTriggersForSheets() {
   // Replace these with the IDs from your Google Sheet URLs
   const sheetIds = [
-    scriptProps.getProperty('instructorSheet'),
-    scriptProps.getProperty('traineeSheet')
+    '',
+    ''
   ];
 
   // Clear existing triggers to avoid duplicate menus
@@ -23,6 +23,7 @@ function buildButton(e)
     ui.createMenu('Calendar')
       .addItem('Generate Calendar', 'runCreateCalendar')
       .addItem('Update Sheet Names', 'runUpdateSheetNames')
+      .addItem('Clean Names', 'cleanNames')
       .addToUi();
 }
 
@@ -44,6 +45,28 @@ function runUpdateSheetNames() {
   else if(name.indexOf("Trainee") != -1)
   {
       MightyfistCalendar.updateSheetNames("Trainee", sheetName);
+  }
+  else
+  {
+    throw new Error('Unexpected file name "' + name + '": expected it to contain "Instructor" or "Trainee".');
+  }
+}
+
+function cleanNames()
+{
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  // Get its file name
+  const name = ss.getName();
+  var sheetName = SpreadsheetApp.getActiveSheet().getName();
+  
+  if(name.indexOf("Instructor") != -1)
+  {
+      MightyfistCalendar.removeLeadingAsterisks("Instructor");
+  }
+  else if(name.indexOf("Trainee") != -1)
+  {
+      MightyfistCalendar.removeLeadingAsterisks("Trainee");
   }
   else
   {
