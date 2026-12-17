@@ -27,7 +27,7 @@ function doPost(e){
             }
             else
             {
-                return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "Cannot use command in general" }))
+                return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "[FAIL] Cannot use command in general" }))
                                 .setMimeType(ContentService.MimeType.JSON);
             }
         }
@@ -41,7 +41,7 @@ function doPost(e){
                                 .setMimeType(ContentService.MimeType.JSON);
                             
     } catch (error) {
-        return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": error.toString() }))
+        return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "[FAIL]" + error.toString() }))
                                 .setMimeType(ContentService.MimeType.JSON);
     }
 }
@@ -82,13 +82,13 @@ function unavailable(username, days)
                 const userCol = unavailableEntry.getColumn();
 
                 calendarSheet.getRange(userRow, userCol).setFontLine("line-through");
-                messages.push(`Successfully removed from the ${days[i]}`);
+                messages.push(`[SUCCESS] Removed from the ${days[i]}`);
             }
             else{
-              messages.push(`Could not find ${username} on the ${days[i]}.`);
+              messages.push(`[FAIL] Could not find ${username} on the ${days[i]}.`);
             }
         } else {
-            messages.push(`Could not find ${days[i]} in the calendar.`);
+            messages.push(`[FAIL] Could not find ${days[i]} in the calendar.`);
         }
     }
 
@@ -124,7 +124,7 @@ function confirmSchedule(username, channel)
 
     if(foundCells.length == 0)
     {
-        return `Could not find ${username} in the schedule.`;
+        return `[FAIL] Could not find ${username} in the schedule.`;
     }
 
     foundCells.forEach(cell => {
@@ -139,12 +139,7 @@ function confirmSchedule(username, channel)
 
     });
 
-    return `Successfully confirmed schedule for ${username}.`;
-}
-
-function test()
-{
-  console.log(confirmCalendar('Aashvi Gireesh'));
+    return `[SUCCESS] Confirmed schedule for ${username}.`;
 }
 
 /**
@@ -187,7 +182,7 @@ function confirmCalendar(username)
 
     if(foundCells.length == 0)
     {
-        return `Could not find ${username} in the schedule.`;
+        return `[FAIL] Could not find ${username} in the schedule.`;
     }
 
     foundCells.forEach(cell => {
@@ -198,7 +193,7 @@ function confirmCalendar(username)
         changeCell.setBackground(color);
     });
 
-    return `Successfully confirmed calendar for ${username}.`;
+    return `[SUCCESS] Confirmed calendar for ${username}.`;
 }
 
 /** --------------------------- HELPER FUNCTIONS --------------------------- */
